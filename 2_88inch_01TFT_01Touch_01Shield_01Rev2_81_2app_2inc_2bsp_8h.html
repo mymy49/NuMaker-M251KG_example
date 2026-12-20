@@ -84,6 +84,7 @@ $(function() {
 <div id="doc-content">
 <div class="header">
   <div class="summary">
+<a href="#define-members">Macros</a> &#124;
 <a href="#func-members">Functions</a> &#124;
 <a href="#var-members">Variables</a>  </div>
   <div class="headertitle"><div class="title">bsp.h File Reference</div></div>
@@ -97,6 +98,10 @@ $(function() {
 <code>#include &lt;XPT2046/XPT2046.h&gt;</code><br />
 <code>#include &lt;util/TaskManager.h&gt;</code><br />
 <code>#include &lt;util/TouchEventDispatcher.h&gt;</code><br />
+<code>#include &lt;hal/SpiSdCard.h&gt;</code><br />
+<code>#include &lt;yss/File.h&gt;</code><br />
+<code>#include &lt;yss/Directory.h&gt;</code><br />
+<code>#include &lt;yss/Fat32.h&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for bsp.h:</div>
 <div class="dyncontent">
@@ -110,6 +115,11 @@ This graph shows which files directly or indirectly include this file:</div>
 </div>
 <p><a href="2_88inch_01TFT_01Touch_01Shield_01Rev2_81_2app_2inc_2bsp_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:a43c3c3499df6643053792f6fa7136660" id="r_a43c3c3499df6643053792f6fa7136660"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a43c3c3499df6643053792f6fa7136660">__2p8INCH_TFT_TOUCH_SHIELD_REV2p1__</a></td></tr>
+<tr class="memdesc:a43c3c3499df6643053792f6fa7136660"><td class="mdescLeft">&#160;</td><td class="mdescRight">Target shield identifier macro for the 2.8-inch TFT Touch Shield Rev2.1.  <br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a558343e35b6f62622ff72de7868723d1" id="r_a558343e35b6f62622ff72de7868723d1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a558343e35b6f62622ff72de7868723d1">initializeBoard</a> (void)</td></tr>
@@ -127,12 +137,31 @@ Variables</h2></td></tr>
 <tr class="memdesc:adab6ae6bcf203e8ce9c24d96b90271ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resistive touch controller driver instance (<a class="elRef" href="https://mymy49.github.io/XPT2046/classXPT2046.html">XPT2046</a> over SPI0).  <br /></td></tr>
 <tr class="memitem:a657871180a22662ec0bb1d89ff92357a" id="r_a657871180a22662ec0bb1d89ff92357a"><td class="memItemLeft" align="right" valign="top">TouchEventDispatcher&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a657871180a22662ec0bb1d89ff92357a">dispatcher</a></td></tr>
 <tr class="memdesc:a657871180a22662ec0bb1d89ff92357a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Touch event dispatcher for routing touch press, drag, and release events to registered hit areas.  <br /></td></tr>
+<tr class="memitem:a3ada1af4a8f1ff6fbc46d9d703866d7a" id="r_a3ada1af4a8f1ff6fbc46d9d703866d7a"><td class="memItemLeft" align="right" valign="top">SpiSdCard&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3ada1af4a8f1ff6fbc46d9d703866d7a">sdcard</a></td></tr>
+<tr class="memdesc:a3ada1af4a8f1ff6fbc46d9d703866d7a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Global SPI SD card mass-storage driver instance connected over SPI0.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Board Support Package header for NuMaker-M251KG and 2.8-inch TFT Touch Shield. </p>
 <p>Declares board initialization and global driver instances for the Waveshare 2.8-inch TFT Touch Shield Rev2.1 (ST7789V LCD, <a class="elRef" href="https://mymy49.github.io/XPT2046/classXPT2046.html">XPT2046</a> resistive touch controller, RGB565 frame buffer brush, GUI page task manager, and touch event dispatcher). </p><dl class="section author"><dt>Author</dt><dd>Yoon-Ki Hong </dd></dl>
 <dl class="section date"><dt>Date</dt><dd>2026-11-18 </dd></dl>
-</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a id="a43c3c3499df6643053792f6fa7136660" name="a43c3c3499df6643053792f6fa7136660"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43c3c3499df6643053792f6fa7136660">&#9670;&#160;</a></span>__2p8INCH_TFT_TOUCH_SHIELD_REV2p1__</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define __2p8INCH_TFT_TOUCH_SHIELD_REV2p1__</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Target shield identifier macro for the 2.8-inch TFT Touch Shield Rev2.1. </p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="a558343e35b6f62622ff72de7868723d1" name="a558343e35b6f62622ff72de7868723d1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a558343e35b6f62622ff72de7868723d1">&#9670;&#160;</a></span>initializeBoard()</h2>
 
@@ -157,11 +186,11 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>none </dd></dl>
 <dl class="section author"><dt>Author</dt><dd>Yoon-Ki Hong </dd></dl>
-<dl class="section date"><dt>Date</dt><dd>2026-11-18 </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2026-12-20 </dd></dl>
 <dl class="section warning"><dt>Warning</dt><dd>none </dd></dl>
-<dl class="section note"><dt>Note</dt><dd>Initializes SPI0, hardware CRC32, display controller, and resistive touch driver. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Initializes SPI0, hardware CRC32, SPI SD card with FAT32, display controller, and resistive touch driver. </dd></dl>
 <dl class="section pre"><dt>Precondition</dt><dd>yss OS core and system clock must be initialized via initializeYss(). </dd></dl>
-<dl class="section post"><dt>Postcondition</dt><dd>SPI0, LCD display, touch controller, and event dispatcher are ready for operation. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>SPI0, SD card, LCD display, touch controller, and event dispatcher are ready for operation. </dd></dl>
 <dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000017">Deprecated</a></b></dt><dd>none </dd></dl>
 <p>Initializes all on-board hardware peripherals for the 2.8-inch TFT Touch Shield.</p>
 <p>Initializes on-board hardware peripherals, LED, and UART0 interface.</p>
@@ -233,10 +262,12 @@ Variables</h2></td></tr>
 <p>Initializes on-board peripherals and user LED GPIO.</p>
 <p>Initializes on-board peripherals and EADC channels.</p>
 <p>Configures peripheral pins and initializes hardware devices:</p><ol type="1">
+<li>SPI Chip Selects: Pre-drives PC2 (SD Card), PC3 (Touch), and PA3 (LCD) HIGH to prevent bus contention.</li>
 <li>SPI0: PA0 (MOSI), PA1 (MISO), PA2 (CLK) initialized in Master mode (<span class="tt">Spi::MODE_MAIN</span>).</li>
 <li>CRC: Hardware CRC32 engine initialized in 8-bit data width mode with <span class="tt">0xFFFFFFFF</span> polynomial seed.</li>
+<li>SD Card: PC2 (CS) configured for <span class="tt">SpiSdCard</span> at 3.3 V; connects card and initializes FAT32 directory if present.</li>
 <li>LCD: PA3 (CS), PA4 (Backlight), PA6 (DC) configured; 5000-byte frame buffer allocated and display cleared to white.</li>
-<li>Touch: PC3 (CS), PC5 (IRQ) configured for <a class="elRef" href="https://mymy49.github.io/XPT2046/classXPT2046.html">XPT2046</a> controller and linked to the touch event dispatcher. <dl class="section see"><dt>See also</dt><dd><a class="el" href="#a6a30c52f5c6f01f7db95cb30da870c9f" title="Global display driver instance for the 2.8-inch TFT Touch Shield (ST7789V over SPI0).">lcd</a>, <a class="el" href="#aff564f4c14df2d3e83b2d0ef5ebf4287" title="Global RGB565 little-endian graphic frame buffer used for partial rendering operations.">brush</a>, <a class="el" href="#adab6ae6bcf203e8ce9c24d96b90271ff" title="Resistive touch controller driver instance (XPT2046 over SPI0).">touch</a>, <a class="el" href="#a657871180a22662ec0bb1d89ff92357a" title="Touch event dispatcher for routing touch press, drag, and release events to registered hit areas.">dispatcher</a>, spi0, crc, initializeYss </dd></dl>
+<li>Touch: PC3 (CS), PC5 (IRQ) configured for <a class="elRef" href="https://mymy49.github.io/XPT2046/classXPT2046.html">XPT2046</a> controller and linked to the touch event dispatcher. <dl class="section see"><dt>See also</dt><dd><a class="el" href="#a6a30c52f5c6f01f7db95cb30da870c9f" title="Global display driver instance for the 2.8-inch TFT Touch Shield (ST7789V over SPI0).">lcd</a>, <a class="el" href="#aff564f4c14df2d3e83b2d0ef5ebf4287" title="Global RGB565 little-endian graphic frame buffer used for partial rendering operations.">brush</a>, <a class="el" href="#adab6ae6bcf203e8ce9c24d96b90271ff" title="Resistive touch controller driver instance (XPT2046 over SPI0).">touch</a>, <a class="el" href="#a657871180a22662ec0bb1d89ff92357a" title="Touch event dispatcher for routing touch press, drag, and release events to registered hit areas.">dispatcher</a>, <a class="el" href="#a3ada1af4a8f1ff6fbc46d9d703866d7a" title="Global SPI SD card mass-storage driver instance connected over SPI0.">sdcard</a>, <a class="el" href="2_88inch_01TFT_01Touch_01Shield_01Rev2_81_2app_2src_2bsp_8cpp.html#a11f8e9391ba59bca0b615891ad63590c" title="Global FAT32 file system instance bound to the SPI SD card storage device.">fat32</a>, <a class="el" href="2_88inch_01TFT_01Touch_01Shield_01Rev2_81_2app_2src_2bsp_8cpp.html#a0852e39d77e45a6ac8ce3cdf33ad6191" title="Global directory navigation helper bound to the FAT32 file system.">dir</a>, spi0, crc, initializeYss </dd></dl>
 <dl class="todo"><dt><b><a class="el" href="todo.html#_todo000023">Todo</a></b></dt><dd>none </dd></dl>
 <dl class="bug"><dt><b><a class="el" href="bug.html#_bug000023">Bug</a></b></dt><dd>none </dd></dl>
 </li>
@@ -340,6 +371,30 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Task manager instance for handling GUI page task registration and page transitions. </p>
+
+</div>
+</div>
+<a id="a3ada1af4a8f1ff6fbc46d9d703866d7a" name="a3ada1af4a8f1ff6fbc46d9d703866d7a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ada1af4a8f1ff6fbc46d9d703866d7a">&#9670;&#160;</a></span>sdcard</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">SpiSdCard sdcard</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel extern">extern</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Global SPI SD card mass-storage driver instance connected over SPI0. </p>
 
 </div>
 </div>

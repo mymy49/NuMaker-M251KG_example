@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['valuedisplay_0',['ValueDisplay',['https://mymy49.github.io/ValueDisplay/classValueDisplay.html#a8ab3f4abb1ae836b5ce567537340d01b',1,'ValueDisplay']]]
+  ['updatememory_0',['updateMemory',['../memory_8cpp.html#a9df5da6d1b7386012c519be40bd58bcf',1,'updateMemory():&#160;memory.cpp'],['../memory_8h.html#a9df5da6d1b7386012c519be40bd58bcf',1,'updateMemory():&#160;memory.cpp']]]
 ];

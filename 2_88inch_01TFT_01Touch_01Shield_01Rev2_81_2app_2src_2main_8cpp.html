@@ -84,7 +84,8 @@ $(function() {
 <div id="doc-content">
 <div class="header">
   <div class="summary">
-<a href="#func-members">Functions</a>  </div>
+<a href="#func-members">Functions</a> &#124;
+<a href="#var-members">Variables</a>  </div>
   <div class="headertitle"><div class="title">main.cpp File Reference</div></div>
 </div><!--header-->
 <div class="contents">
@@ -97,6 +98,7 @@ $(function() {
 <code>#include &lt;<a class="el" href="page_8h_source.html">page.h</a>&gt;</code><br />
 <code>#include &lt;util/runtime.h&gt;</code><br />
 <code>#include &quot;<a class="el" href="memory_8h_source.html">memory.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="status_8h_source.html">status.h</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for main.cpp:</div>
 <div class="dyncontent">
@@ -106,6 +108,11 @@ Include dependency graph for main.cpp:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a840291bc02cba5474a4cb46a9b9566fe" id="r_a840291bc02cba5474a4cb46a9b9566fe"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a840291bc02cba5474a4cb46a9b9566fe">main</a> (void)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:aea26d52d2e16010e3e3e3ce0e8a1a0ce" id="r_aea26d52d2e16010e3e3e3ce0e8a1a0ce"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structstatus__t.html">status_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aea26d52d2e16010e3e3e3ce0e8a1a0ce">status</a></td></tr>
+<tr class="memdesc:aea26d52d2e16010e3e3e3ce0e8a1a0ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Global runtime status flags shared across application modules.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Main entry point for the 2.8-inch TFT Touch Shield demonstration application. </p>
@@ -129,6 +136,24 @@ Functions</h2></td></tr>
 <p>Initializes the yss OS kernel, target board hardware peripherals, and non-volatile flash memory. Registers the 4 GUI page tasks into the <span class="tt"><a class="el" href="2_88inch_01TFT_01Touch_01Shield_01Rev2_81_2app_2inc_2bsp_8h.html#a9e01130487771e916af4b44cf153ff6d" title="Task manager instance for handling GUI page task registration and page transitions.">page</a></span> TaskManager (logo, main menu, touch calibration, drawing app). First presents the startup logo splash screen for 5 seconds. If valid touch calibration data exists in flash (<span class="tt">memory.touchInitFlag == true</span>), advances directly to the main menu page; otherwise, launches the 2-point touch calibration page. The main thread then yields execution in an infinite loop. </p><dl class="section see"><dt>See also</dt><dd>initializeYss, <a class="el" href="CRC_2app_2inc_2bsp_8h.html#a558343e35b6f62622ff72de7868723d1" title="Initializes on-board peripherals and hardware CRC engine.">initializeBoard</a>, <a class="el" href="memory_8cpp.html#ab058849f3170edfd9919126b64bbc9fe" title="Initializes non-volatile memory and verifies data integrity.">initializeMemory</a>, <a class="el" href="2_88inch_01TFT_01Touch_01Shield_01Rev2_81_2app_2inc_2bsp_8h.html#a9e01130487771e916af4b44cf153ff6d" title="Task manager instance for handling GUI page task registration and page transitions.">page</a>, TaskManager::add, TaskManager::play </dd></dl>
 <dl class="todo"><dt><b><a class="el" href="todo.html#_todo000024">Todo</a></b></dt><dd>none </dd></dl>
 <dl class="bug"><dt><b><a class="el" href="bug.html#_bug000024">Bug</a></b></dt><dd>none </dd></dl>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a id="aea26d52d2e16010e3e3e3ce0e8a1a0ce" name="aea26d52d2e16010e3e3e3ce0e8a1a0ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea26d52d2e16010e3e3e3ce0e8a1a0ce">&#9670;&#160;</a></span>status</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structstatus__t.html">status_t</a> status</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Global runtime status flags shared across application modules. </p>
+<p>Global runtime status instance shared across application modules. </p>
 
 </div>
 </div>

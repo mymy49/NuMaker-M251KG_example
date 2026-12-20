@@ -1,0 +1,7 @@
+<map id="SampleCode/2.8inch TFT Touch Shield Rev2.1/app/inc/status.h" name="SampleCode/2.8inch TFT Touch Shield Rev2.1/app/inc/status.h">
+<area shape="rect" id="Node000001" title="Runtime system status flags shared across application modules." alt="" coords="108,5,290,67"/>
+<area shape="rect" id="Node000002" href="$2_88inch_01TFT_01Touch_01Shield_01Rev2_81_2app_2src_2bsp_8cpp.html" title="Board Support Package implementation for NuMaker&#45;M251KG and 2.8&#45;inch TFT Touch Shield." alt="" coords="5,115,188,177"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="163,77,127,117,124,112,158,79"/>
+<area shape="rect" id="Node000003" href="$2_88inch_01TFT_01Touch_01Shield_01Rev2_81_2app_2src_2main_8cpp.html" title="Main entry point for the 2.8&#45;inch TFT Touch Shield demonstration application." alt="" coords="212,115,394,177"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="240,76,277,115,271,114,238,81"/>
+</map>

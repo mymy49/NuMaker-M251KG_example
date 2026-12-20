@@ -95,10 +95,11 @@ $(function() {
 <div class="textblock"><code>#include &lt;bsp.h&gt;</code><br />
 <code>#include &lt;yss/instance.h&gt;</code><br />
 <code>#include &lt;yss/debug.h&gt;</code><br />
+<code>#include &lt;<a class="el" href="status_8h_source.html">status.h</a>&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for bsp.cpp:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="2_88inch_01TFT_01Touch_01Shield_01Rev2_81_2app_2src_2bsp_8cpp__incl.svg" width="328" height="148"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="2_88inch_01TFT_01Touch_01Shield_01Rev2_81_2app_2src_2bsp_8cpp__incl.svg" width="427" height="148"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
@@ -107,6 +108,10 @@ Functions</h2></td></tr>
 <tr class="memdesc:ae0c063b7a323314c74fa7c754cf35ab0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Global GUI task manager configured to manage up to 8 page tasks.  <br /></td></tr>
 <tr class="memitem:a9e368fe70344faba2677317ab391d3e6" id="r_a9e368fe70344faba2677317ab391d3e6"><td class="memItemLeft" align="right" valign="top">TouchEventDispatcher&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9e368fe70344faba2677317ab391d3e6">dispatcher</a> (20, 2048)</td></tr>
 <tr class="memdesc:a9e368fe70344faba2677317ab391d3e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Global touch event dispatcher configured for up to 20 touch regions and a 2048-byte worker stack.  <br /></td></tr>
+<tr class="memitem:a11f8e9391ba59bca0b615891ad63590c" id="r_a11f8e9391ba59bca0b615891ad63590c"><td class="memItemLeft" align="right" valign="top">Fat32&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a11f8e9391ba59bca0b615891ad63590c">fat32</a> (<a class="el" href="#a3ada1af4a8f1ff6fbc46d9d703866d7a">sdcard</a>)</td></tr>
+<tr class="memdesc:a11f8e9391ba59bca0b615891ad63590c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Global FAT32 file system instance bound to the SPI SD card storage device.  <br /></td></tr>
+<tr class="memitem:a0852e39d77e45a6ac8ce3cdf33ad6191" id="r_a0852e39d77e45a6ac8ce3cdf33ad6191"><td class="memItemLeft" align="right" valign="top">Directory&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0852e39d77e45a6ac8ce3cdf33ad6191">dir</a> (<a class="el" href="#a11f8e9391ba59bca0b615891ad63590c">fat32</a>)</td></tr>
+<tr class="memdesc:a0852e39d77e45a6ac8ce3cdf33ad6191"><td class="mdescLeft">&#160;</td><td class="mdescRight">Global directory navigation helper bound to the FAT32 file system.  <br /></td></tr>
 <tr class="memitem:a558343e35b6f62622ff72de7868723d1" id="r_a558343e35b6f62622ff72de7868723d1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a558343e35b6f62622ff72de7868723d1">initializeBoard</a> (void)</td></tr>
 <tr class="memdesc:a558343e35b6f62622ff72de7868723d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes on-board peripherals and hardware CRC engine.  <br /></td></tr>
 </table><table class="memberdecls">
@@ -118,12 +123,33 @@ Variables</h2></td></tr>
 <tr class="memdesc:aff564f4c14df2d3e83b2d0ef5ebf4287"><td class="mdescLeft">&#160;</td><td class="mdescRight">Global RGB565 little-endian frame buffer used as a scratchpad brush for text and UI rendering.  <br /></td></tr>
 <tr class="memitem:adab6ae6bcf203e8ce9c24d96b90271ff" id="r_adab6ae6bcf203e8ce9c24d96b90271ff"><td class="memItemLeft" align="right" valign="top"><a class="elRef" href="https://mymy49.github.io/XPT2046/classXPT2046.html">XPT2046</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adab6ae6bcf203e8ce9c24d96b90271ff">touch</a></td></tr>
 <tr class="memdesc:adab6ae6bcf203e8ce9c24d96b90271ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Global <a class="elRef" href="https://mymy49.github.io/XPT2046/classXPT2046.html">XPT2046</a> resistive touch screen controller instance.  <br /></td></tr>
+<tr class="memitem:a3ada1af4a8f1ff6fbc46d9d703866d7a" id="r_a3ada1af4a8f1ff6fbc46d9d703866d7a"><td class="memItemLeft" align="right" valign="top">SpiSdCard&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3ada1af4a8f1ff6fbc46d9d703866d7a">sdcard</a></td></tr>
+<tr class="memdesc:a3ada1af4a8f1ff6fbc46d9d703866d7a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Global SPI SD card mass-storage driver instance connected over SPI0.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Board Support Package implementation for NuMaker-M251KG and 2.8-inch TFT Touch Shield. </p>
 <p>Instantiates and configures the SPI0 bus, hardware CRC32 peripheral, ST7789V 2.8-inch TFT LCD driver, RGB565 frame buffer, <a class="elRef" href="https://mymy49.github.io/XPT2046/classXPT2046.html">XPT2046</a> resistive touch controller, GUI page task manager, and touch event dispatcher. </p><dl class="section author"><dt>Author</dt><dd>Yoon-Ki Hong </dd></dl>
 <dl class="section date"><dt>Date</dt><dd>2026-11-18 </dd></dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="a0852e39d77e45a6ac8ce3cdf33ad6191" name="a0852e39d77e45a6ac8ce3cdf33ad6191"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0852e39d77e45a6ac8ce3cdf33ad6191">&#9670;&#160;</a></span>dir()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Directory dir </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a11f8e9391ba59bca0b615891ad63590c">fat32</a></td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Global directory navigation helper bound to the FAT32 file system. </p>
+
+</div>
+</div>
 <a id="a9e368fe70344faba2677317ab391d3e6" name="a9e368fe70344faba2677317ab391d3e6"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9e368fe70344faba2677317ab391d3e6">&#9670;&#160;</a></span>dispatcher()</h2>
 
@@ -144,6 +170,25 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Global touch event dispatcher configured for up to 20 touch regions and a 2048-byte worker stack. </p>
+
+</div>
+</div>
+<a id="a11f8e9391ba59bca0b615891ad63590c" name="a11f8e9391ba59bca0b615891ad63590c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a11f8e9391ba59bca0b615891ad63590c">&#9670;&#160;</a></span>fat32()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Fat32 fat32 </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="2_88inch_01TFT_01Touch_01Shield_01Rev2_81_2app_2inc_2bsp_8h.html#a3ada1af4a8f1ff6fbc46d9d703866d7a">sdcard</a></td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Global FAT32 file system instance bound to the SPI SD card storage device. </p>
 
 </div>
 </div>
@@ -169,10 +214,12 @@ Variables</h2></td></tr>
 <p>Initializes on-board peripherals and user LED GPIO.</p>
 <p>Initializes on-board peripherals and EADC channels.</p>
 <p>Configures peripheral pins and initializes hardware devices:</p><ol type="1">
+<li>SPI Chip Selects: Pre-drives PC2 (SD Card), PC3 (Touch), and PA3 (LCD) HIGH to prevent bus contention.</li>
 <li>SPI0: PA0 (MOSI), PA1 (MISO), PA2 (CLK) initialized in Master mode (<span class="tt">Spi::MODE_MAIN</span>).</li>
 <li>CRC: Hardware CRC32 engine initialized in 8-bit data width mode with <span class="tt">0xFFFFFFFF</span> polynomial seed.</li>
+<li>SD Card: PC2 (CS) configured for <span class="tt">SpiSdCard</span> at 3.3 V; connects card and initializes FAT32 directory if present.</li>
 <li>LCD: PA3 (CS), PA4 (Backlight), PA6 (DC) configured; 5000-byte frame buffer allocated and display cleared to white.</li>
-<li>Touch: PC3 (CS), PC5 (IRQ) configured for <a class="elRef" href="https://mymy49.github.io/XPT2046/classXPT2046.html">XPT2046</a> controller and linked to the touch event dispatcher. <dl class="section see"><dt>See also</dt><dd><a class="el" href="2_88inch_01TFT_01Touch_01Shield_01Rev2_81_2app_2inc_2bsp_8h.html#a6a30c52f5c6f01f7db95cb30da870c9f" title="Global display driver instance for the 2.8-inch TFT Touch Shield (ST7789V over SPI0).">lcd</a>, <a class="el" href="2_88inch_01TFT_01Touch_01Shield_01Rev2_81_2app_2inc_2bsp_8h.html#aff564f4c14df2d3e83b2d0ef5ebf4287" title="Global RGB565 little-endian graphic frame buffer used for partial rendering operations.">brush</a>, <a class="el" href="2_88inch_01TFT_01Touch_01Shield_01Rev2_81_2app_2inc_2bsp_8h.html#adab6ae6bcf203e8ce9c24d96b90271ff" title="Resistive touch controller driver instance (XPT2046 over SPI0).">touch</a>, <a class="el" href="2_88inch_01TFT_01Touch_01Shield_01Rev2_81_2app_2inc_2bsp_8h.html#a657871180a22662ec0bb1d89ff92357a" title="Touch event dispatcher for routing touch press, drag, and release events to registered hit areas.">dispatcher</a>, spi0, crc, initializeYss </dd></dl>
+<li>Touch: PC3 (CS), PC5 (IRQ) configured for <a class="elRef" href="https://mymy49.github.io/XPT2046/classXPT2046.html">XPT2046</a> controller and linked to the touch event dispatcher. <dl class="section see"><dt>See also</dt><dd><a class="el" href="2_88inch_01TFT_01Touch_01Shield_01Rev2_81_2app_2inc_2bsp_8h.html#a6a30c52f5c6f01f7db95cb30da870c9f" title="Global display driver instance for the 2.8-inch TFT Touch Shield (ST7789V over SPI0).">lcd</a>, <a class="el" href="2_88inch_01TFT_01Touch_01Shield_01Rev2_81_2app_2inc_2bsp_8h.html#aff564f4c14df2d3e83b2d0ef5ebf4287" title="Global RGB565 little-endian graphic frame buffer used for partial rendering operations.">brush</a>, <a class="el" href="2_88inch_01TFT_01Touch_01Shield_01Rev2_81_2app_2inc_2bsp_8h.html#adab6ae6bcf203e8ce9c24d96b90271ff" title="Resistive touch controller driver instance (XPT2046 over SPI0).">touch</a>, <a class="el" href="2_88inch_01TFT_01Touch_01Shield_01Rev2_81_2app_2inc_2bsp_8h.html#a657871180a22662ec0bb1d89ff92357a" title="Touch event dispatcher for routing touch press, drag, and release events to registered hit areas.">dispatcher</a>, <a class="el" href="2_88inch_01TFT_01Touch_01Shield_01Rev2_81_2app_2inc_2bsp_8h.html#a3ada1af4a8f1ff6fbc46d9d703866d7a" title="Global SPI SD card mass-storage driver instance connected over SPI0.">sdcard</a>, <a class="el" href="#a11f8e9391ba59bca0b615891ad63590c" title="Global FAT32 file system instance bound to the SPI SD card storage device.">fat32</a>, <a class="el" href="#a0852e39d77e45a6ac8ce3cdf33ad6191" title="Global directory navigation helper bound to the FAT32 file system.">dir</a>, spi0, crc, initializeYss </dd></dl>
 <dl class="todo"><dt><b><a class="el" href="todo.html#_todo000023">Todo</a></b></dt><dd>none </dd></dl>
 <dl class="bug"><dt><b><a class="el" href="bug.html#_bug000023">Bug</a></b></dt><dd>none </dd></dl>
 </li>
@@ -231,6 +278,22 @@ Variables</h2></td></tr>
 
 <p>Global display driver instance for the Waveshare 2.8-inch TFT Touch Shield Rev2.1. </p>
 <p>Global display driver instance for the 2.8-inch TFT Touch Shield (ST7789V over SPI0). </p>
+
+</div>
+</div>
+<a id="a3ada1af4a8f1ff6fbc46d9d703866d7a" name="a3ada1af4a8f1ff6fbc46d9d703866d7a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ada1af4a8f1ff6fbc46d9d703866d7a">&#9670;&#160;</a></span>sdcard</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SpiSdCard sdcard</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Global SPI SD card mass-storage driver instance connected over SPI0. </p>
 
 </div>
 </div>
