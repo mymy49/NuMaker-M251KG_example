@@ -1,0 +1,3 @@
+[submodule "yss-nuvoton"]
+	path = yss-nuvoton
+	url = https://github.com/mymy49/yss-nuvoton
