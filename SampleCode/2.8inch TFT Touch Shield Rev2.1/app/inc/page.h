@@ -132,9 +132,9 @@ void pageDisplayDrawing(void* param);
  * @param[in] color Inner swatch fill color.
  * @return none
  * @author Yoon-Ki Hong
- * @date 2026-11-18
+ * @date 2026-12-26
  * @warning Caller must hold `lcd.lock()` or ensure single-threaded LCD access.
- * @note Renders a 26x14 inner color rectangle offset by (2, 4) within a 30x20 button area.
+ * @note Resizes `brush` to 30x20 pixels and renders a 26x14 inner color rectangle offset by (2, 4).
  * @pre `brush` and `lcd` must be initialized.
  * @post The specified top-row palette swatch is drawn on the display.
  * @deprecated none
@@ -148,9 +148,9 @@ void drawPaletteTop(Area area, Color bdColor, Color color);
  * @param[in] color Inner swatch fill color.
  * @return none
  * @author Yoon-Ki Hong
- * @date 2026-11-18
+ * @date 2026-12-26
  * @warning Caller must hold `lcd.lock()` or ensure single-threaded LCD access.
- * @note Renders a 26x14 inner color rectangle offset by (2, 2) within a 30x20 button area.
+ * @note Resizes `brush` to 30x20 pixels and renders a 26x14 inner color rectangle offset by (2, 2).
  * @pre `brush` and `lcd` must be initialized.
  * @post The specified bottom-row palette swatch is drawn on the display.
  * @deprecated none
@@ -192,8 +192,8 @@ void initializePalette();
  * @param[in] event Touch event structure from `TouchEventDispatcher`.
  * @return none
  * @author Yoon-Ki Hong
- * @date 2026-11-18
- * @warning none
+ * @date 2026-12-26
+ * @warning Acquires `lcd.lock()` internally; caller must not already hold `lcd.lock()`.
  * @note Updates active palette selection on `EVENT_TOUCH_DOWN`.
  * @pre `initializePalette()` must be called first.
  * @post `gLastSelectedPalette` is set to 0 and button borders are updated.
@@ -206,8 +206,8 @@ void callback_Palette0(PointerDevice::event_t event);
  * @param[in] event Touch event structure from `TouchEventDispatcher`.
  * @return none
  * @author Yoon-Ki Hong
- * @date 2026-11-18
- * @warning none
+ * @date 2026-12-26
+ * @warning Acquires `lcd.lock()` internally; caller must not already hold `lcd.lock()`.
  * @note Updates active palette selection on `EVENT_TOUCH_DOWN`.
  * @pre `initializePalette()` must be called first.
  * @post `gLastSelectedPalette` is set to 1 and button borders are updated.
@@ -220,8 +220,8 @@ void callback_Palette1(PointerDevice::event_t event);
  * @param[in] event Touch event structure from `TouchEventDispatcher`.
  * @return none
  * @author Yoon-Ki Hong
- * @date 2026-11-18
- * @warning none
+ * @date 2026-12-26
+ * @warning Acquires `lcd.lock()` internally; caller must not already hold `lcd.lock()`.
  * @note Updates active palette selection on `EVENT_TOUCH_DOWN`.
  * @pre `initializePalette()` must be called first.
  * @post `gLastSelectedPalette` is set to 2 and button borders are updated.
@@ -234,8 +234,8 @@ void callback_Palette2(PointerDevice::event_t event);
  * @param[in] event Touch event structure from `TouchEventDispatcher`.
  * @return none
  * @author Yoon-Ki Hong
- * @date 2026-11-18
- * @warning none
+ * @date 2026-12-26
+ * @warning Acquires `lcd.lock()` internally; caller must not already hold `lcd.lock()`.
  * @note Updates active palette selection on `EVENT_TOUCH_DOWN`.
  * @pre `initializePalette()` must be called first.
  * @post `gLastSelectedPalette` is set to 3 and button borders are updated.
@@ -248,8 +248,8 @@ void callback_Palette3(PointerDevice::event_t event);
  * @param[in] event Touch event structure from `TouchEventDispatcher`.
  * @return none
  * @author Yoon-Ki Hong
- * @date 2026-11-18
- * @warning none
+ * @date 2026-12-26
+ * @warning Acquires `lcd.lock()` internally; caller must not already hold `lcd.lock()`.
  * @note Updates active palette selection on `EVENT_TOUCH_DOWN`.
  * @pre `initializePalette()` must be called first.
  * @post `gLastSelectedPalette` is set to 4 and button borders are updated.
@@ -262,8 +262,8 @@ void callback_Palette4(PointerDevice::event_t event);
  * @param[in] event Touch event structure from `TouchEventDispatcher`.
  * @return none
  * @author Yoon-Ki Hong
- * @date 2026-11-18
- * @warning none
+ * @date 2026-12-26
+ * @warning Acquires `lcd.lock()` internally; caller must not already hold `lcd.lock()`.
  * @note Updates active palette selection on `EVENT_TOUCH_DOWN`.
  * @pre `initializePalette()` must be called first.
  * @post `gLastSelectedPalette` is set to 5 and button borders are updated.
@@ -276,8 +276,8 @@ void callback_Palette5(PointerDevice::event_t event);
  * @param[in] event Touch event structure from `TouchEventDispatcher`.
  * @return none
  * @author Yoon-Ki Hong
- * @date 2026-11-18
- * @warning none
+ * @date 2026-12-26
+ * @warning Acquires `lcd.lock()` internally; caller must not already hold `lcd.lock()`.
  * @note Updates active palette selection on `EVENT_TOUCH_DOWN`.
  * @pre `initializePalette()` must be called first.
  * @post `gLastSelectedPalette` is set to 6 and button borders are updated.
@@ -290,8 +290,8 @@ void callback_Palette6(PointerDevice::event_t event);
  * @param[in] event Touch event structure from `TouchEventDispatcher`.
  * @return none
  * @author Yoon-Ki Hong
- * @date 2026-11-18
- * @warning none
+ * @date 2026-12-26
+ * @warning Acquires `lcd.lock()` internally; caller must not already hold `lcd.lock()`.
  * @note Updates active palette selection on `EVENT_TOUCH_DOWN`.
  * @pre `initializePalette()` must be called first.
  * @post `gLastSelectedPalette` is set to 7 and button borders are updated.
@@ -304,8 +304,8 @@ void callback_Palette7(PointerDevice::event_t event);
  * @param[in] event Touch event structure from `TouchEventDispatcher`.
  * @return none
  * @author Yoon-Ki Hong
- * @date 2026-11-18
- * @warning none
+ * @date 2026-12-26
+ * @warning Acquires `lcd.lock()` internally; caller must not already hold `lcd.lock()`.
  * @note Updates active palette selection on `EVENT_TOUCH_DOWN`.
  * @pre `initializePalette()` must be called first.
  * @post `gLastSelectedPalette` is set to 8 and button borders are updated.
@@ -318,8 +318,8 @@ void callback_Palette8(PointerDevice::event_t event);
  * @param[in] event Touch event structure from `TouchEventDispatcher`.
  * @return none
  * @author Yoon-Ki Hong
- * @date 2026-11-18
- * @warning none
+ * @date 2026-12-26
+ * @warning Acquires `lcd.lock()` internally; caller must not already hold `lcd.lock()`.
  * @note Updates active palette selection on `EVENT_TOUCH_DOWN`.
  * @pre `initializePalette()` must be called first.
  * @post `gLastSelectedPalette` is set to 9 and button borders are updated.
@@ -332,8 +332,8 @@ void callback_Palette9(PointerDevice::event_t event);
  * @param[in] event Touch event structure from `TouchEventDispatcher`.
  * @return none
  * @author Yoon-Ki Hong
- * @date 2026-11-18
- * @warning none
+ * @date 2026-12-26
+ * @warning Acquires `lcd.lock()` internally; caller must not already hold `lcd.lock()`.
  * @note Updates active palette selection on `EVENT_TOUCH_DOWN`.
  * @pre `initializePalette()` must be called first.
  * @post `gLastSelectedPalette` is set to 10 and button borders are updated.
@@ -346,8 +346,8 @@ void callback_Palette10(PointerDevice::event_t event);
  * @param[in] event Touch event structure from `TouchEventDispatcher`.
  * @return none
  * @author Yoon-Ki Hong
- * @date 2026-11-18
- * @warning none
+ * @date 2026-12-26
+ * @warning Acquires `lcd.lock()` internally; caller must not already hold `lcd.lock()`.
  * @note Updates active palette selection on `EVENT_TOUCH_DOWN`.
  * @pre `initializePalette()` must be called first.
  * @post `gLastSelectedPalette` is set to 11 and button borders are updated.
@@ -360,8 +360,8 @@ void callback_Palette11(PointerDevice::event_t event);
  * @param[in] event Touch event structure from `TouchEventDispatcher`.
  * @return none
  * @author Yoon-Ki Hong
- * @date 2026-11-18
- * @warning none
+ * @date 2026-12-26
+ * @warning Acquires `lcd.lock()` internally; caller must not already hold `lcd.lock()`.
  * @note Updates active palette selection on `EVENT_TOUCH_DOWN`.
  * @pre `initializePalette()` must be called first.
  * @post `gLastSelectedPalette` is set to 12 and button borders are updated.
@@ -374,8 +374,8 @@ void callback_Palette12(PointerDevice::event_t event);
  * @param[in] event Touch event structure from `TouchEventDispatcher`.
  * @return none
  * @author Yoon-Ki Hong
- * @date 2026-11-18
- * @warning none
+ * @date 2026-12-26
+ * @warning Acquires `lcd.lock()` internally; caller must not already hold `lcd.lock()`.
  * @note Updates active palette selection on `EVENT_TOUCH_DOWN`.
  * @pre `initializePalette()` must be called first.
  * @post `gLastSelectedPalette` is set to 13 and button borders are updated.
@@ -388,8 +388,8 @@ void callback_Palette13(PointerDevice::event_t event);
  * @param[in] event Touch event structure from `TouchEventDispatcher`.
  * @return none
  * @author Yoon-Ki Hong
- * @date 2026-11-18
- * @warning Index 14 is outside the default 14-color palette array (`0..13`).
+ * @date 2026-12-26
+ * @warning Index 14 is outside the default 14-color palette array (`0..13`). Acquires `lcd.lock()` internally; caller must not already hold `lcd.lock()`.
  * @note Reserved callback for an optional 15th palette slot.
  * @pre `initializePalette()` must be called first.
  * @post `gLastSelectedPalette` is set to 14.

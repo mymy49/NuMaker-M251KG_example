@@ -77,11 +77,13 @@ static Area gPaletteArea[14];
 /**
  * @details Initializes drawing canvas GUI components:
  *          1. Acquires the LCD lock and clears the screen with a white background.
- *          2. Initializes the 14 palette buttons via `initializePalette()` and selects black (index 0) as default.
- *          3. Renders the 30x40 Exit ("X") button to the right of the palette toolbar.
+ *          2. Initializes the 14 palette buttons via `initializePalette()`, temporarily releases
+ *             the LCD lock so `callback_Palette0()` can safely acquire `lcd.lock()` to select
+ *             black (index 0) as default, then re-acquires `lcd.lock()`.
+ *          3. Renders the 30x40 Exit ("X") button to the right of the palette toolbar and releases `lcd.unlock()`.
  *          4. Registers touch hit-box listeners for all 14 palette buttons, the drawing canvas region, and the exit button.
  *          5. Enters an infinite thread yield loop while touch callbacks handle user input.
- * @see initializePalette, callback_draw, callback_exit, dispatcher
+ * @see initializePalette, callback_Palette0, callback_draw, callback_exit, dispatcher
  * @todo none
  * @bug none
  */
@@ -96,10 +98,15 @@ void pageDisplayDrawing(void*)
 	lcd.setBackgroundColor(0xFF, 0xFF, 0xFF);
 	lcd.clear();
 	
-	// Render the 14 color palette buttons and select palette 0 (Black) by default
+	// Render the 14 color palette buttons, then temporarily release the LCD lock so
+	// callback_Palette0() can acquire lcd.lock() without recursive deadlock
 	initializePalette();
+	lcd.unlock();
 	callback_Palette0({0, 0, PointerDevice::EVENT_TOUCH_DOWN});
 	
+	// Re-acquire exclusive LCD access to render the Exit ("X") button
+	lcd.lock();
+
 	// Define the 30x40 "Exit" button bounding box immediately to the right of palette button 6
 	area.setX(gPaletteArea[6].getRightBound());
 	area.setY(gPaletteArea[6].getTopBound());
@@ -209,8 +216,9 @@ void callback_draw(PointerDevice::event_t event)
 }
 
 /**
- * @details Selects palette color 0 (Black) and updates the palette button border highlights.
- * @see drawPalette, gLastSelectedPalette, gPalette
+ * @details Acquires `lcd.lock()`, restores the unselected border on the previously active swatch,
+ *          selects palette color 0 (Black), highlights its border, and releases `lcd.unlock()`.
+ * @see drawPalette, gLastSelectedPalette, gPalette, lcd
  * @todo none
  * @bug none
  */
@@ -218,17 +226,22 @@ void callback_Palette0(PointerDevice::event_t event)
 {
 	if(event.event == PointerDevice::EVENT_TOUCH_DOWN)
 	{
+		// Acquire LCD mutex before redrawing the previously active and newly selected palette buttons
+		lcd.lock();
 		// Restore unselected border on previously active palette button
 		drawPalette(gLastSelectedPalette, gBasicBorderColor, gPalette[gLastSelectedPalette]);
 		// Set active palette index to 0 (Black) and draw highlighted border
 		gLastSelectedPalette = 0;
 		drawPalette(gLastSelectedPalette, gSelectedBorderColor, gPalette[gLastSelectedPalette]);
+		// Release LCD mutex after palette highlight update completes
+		lcd.unlock();
 	}
 }
 
 /**
- * @details Selects palette color 1 (White) and updates the palette button border highlights.
- * @see drawPalette, gLastSelectedPalette, gPalette
+ * @details Acquires `lcd.lock()`, restores the unselected border on the previously active swatch,
+ *          selects palette color 1 (White), highlights its border, and releases `lcd.unlock()`.
+ * @see drawPalette, gLastSelectedPalette, gPalette, lcd
  * @todo none
  * @bug none
  */
@@ -236,17 +249,22 @@ void callback_Palette1(PointerDevice::event_t event)
 {
 	if(event.event == PointerDevice::EVENT_TOUCH_DOWN)
 	{
+		// Acquire LCD mutex before redrawing the previously active and newly selected palette buttons
+		lcd.lock();
 		// Restore unselected border on previously active palette button
 		drawPalette(gLastSelectedPalette, gBasicBorderColor, gPalette[gLastSelectedPalette]);
 		// Set active palette index to 1 (White) and draw highlighted border
 		gLastSelectedPalette = 1;
 		drawPalette(gLastSelectedPalette, gSelectedBorderColor, gPalette[gLastSelectedPalette]);
+		// Release LCD mutex after palette highlight update completes
+		lcd.unlock();
 	}
 }
 
 /**
- * @details Selects palette color 2 (Red) and updates the palette button border highlights.
- * @see drawPalette, gLastSelectedPalette, gPalette
+ * @details Acquires `lcd.lock()`, restores the unselected border on the previously active swatch,
+ *          selects palette color 2 (Red), highlights its border, and releases `lcd.unlock()`.
+ * @see drawPalette, gLastSelectedPalette, gPalette, lcd
  * @todo none
  * @bug none
  */
@@ -254,17 +272,22 @@ void callback_Palette2(PointerDevice::event_t event)
 {
 	if(event.event == PointerDevice::EVENT_TOUCH_DOWN)
 	{
+		// Acquire LCD mutex before redrawing the previously active and newly selected palette buttons
+		lcd.lock();
 		// Restore unselected border on previously active palette button
 		drawPalette(gLastSelectedPalette, gBasicBorderColor, gPalette[gLastSelectedPalette]);
 		// Set active palette index to 2 (Red) and draw highlighted border
 		gLastSelectedPalette = 2;
 		drawPalette(gLastSelectedPalette, gSelectedBorderColor, gPalette[gLastSelectedPalette]);
+		// Release LCD mutex after palette highlight update completes
+		lcd.unlock();
 	}
 }
 
 /**
- * @details Selects palette color 3 (Green) and updates the palette button border highlights.
- * @see drawPalette, gLastSelectedPalette, gPalette
+ * @details Acquires `lcd.lock()`, restores the unselected border on the previously active swatch,
+ *          selects palette color 3 (Green), highlights its border, and releases `lcd.unlock()`.
+ * @see drawPalette, gLastSelectedPalette, gPalette, lcd
  * @todo none
  * @bug none
  */
@@ -272,17 +295,22 @@ void callback_Palette3(PointerDevice::event_t event)
 {
 	if(event.event == PointerDevice::EVENT_TOUCH_DOWN)
 	{
+		// Acquire LCD mutex before redrawing the previously active and newly selected palette buttons
+		lcd.lock();
 		// Restore unselected border on previously active palette button
 		drawPalette(gLastSelectedPalette, gBasicBorderColor, gPalette[gLastSelectedPalette]);
 		// Set active palette index to 3 (Green) and draw highlighted border
 		gLastSelectedPalette = 3;
 		drawPalette(gLastSelectedPalette, gSelectedBorderColor, gPalette[gLastSelectedPalette]);
+		// Release LCD mutex after palette highlight update completes
+		lcd.unlock();
 	}
 }
 
 /**
- * @details Selects palette color 4 (Blue) and updates the palette button border highlights.
- * @see drawPalette, gLastSelectedPalette, gPalette
+ * @details Acquires `lcd.lock()`, restores the unselected border on the previously active swatch,
+ *          selects palette color 4 (Blue), highlights its border, and releases `lcd.unlock()`.
+ * @see drawPalette, gLastSelectedPalette, gPalette, lcd
  * @todo none
  * @bug none
  */
@@ -290,17 +318,22 @@ void callback_Palette4(PointerDevice::event_t event)
 {
 	if(event.event == PointerDevice::EVENT_TOUCH_DOWN)
 	{
+		// Acquire LCD mutex before redrawing the previously active and newly selected palette buttons
+		lcd.lock();
 		// Restore unselected border on previously active palette button
 		drawPalette(gLastSelectedPalette, gBasicBorderColor, gPalette[gLastSelectedPalette]);
 		// Set active palette index to 4 (Blue) and draw highlighted border
 		gLastSelectedPalette = 4;
 		drawPalette(gLastSelectedPalette, gSelectedBorderColor, gPalette[gLastSelectedPalette]);
+		// Release LCD mutex after palette highlight update completes
+		lcd.unlock();
 	}
 }
 
 /**
- * @details Selects palette color 5 (Yellow) and updates the palette button border highlights.
- * @see drawPalette, gLastSelectedPalette, gPalette
+ * @details Acquires `lcd.lock()`, restores the unselected border on the previously active swatch,
+ *          selects palette color 5 (Yellow), highlights its border, and releases `lcd.unlock()`.
+ * @see drawPalette, gLastSelectedPalette, gPalette, lcd
  * @todo none
  * @bug none
  */
@@ -308,17 +341,22 @@ void callback_Palette5(PointerDevice::event_t event)
 {
 	if(event.event == PointerDevice::EVENT_TOUCH_DOWN)
 	{
+		// Acquire LCD mutex before redrawing the previously active and newly selected palette buttons
+		lcd.lock();
 		// Restore unselected border on previously active palette button
 		drawPalette(gLastSelectedPalette, gBasicBorderColor, gPalette[gLastSelectedPalette]);
 		// Set active palette index to 5 (Yellow) and draw highlighted border
 		gLastSelectedPalette = 5;
 		drawPalette(gLastSelectedPalette, gSelectedBorderColor, gPalette[gLastSelectedPalette]);
+		// Release LCD mutex after palette highlight update completes
+		lcd.unlock();
 	}
 }
 
 /**
- * @details Selects palette color 6 (Magenta) and updates the palette button border highlights.
- * @see drawPalette, gLastSelectedPalette, gPalette
+ * @details Acquires `lcd.lock()`, restores the unselected border on the previously active swatch,
+ *          selects palette color 6 (Magenta), highlights its border, and releases `lcd.unlock()`.
+ * @see drawPalette, gLastSelectedPalette, gPalette, lcd
  * @todo none
  * @bug none
  */
@@ -326,17 +364,22 @@ void callback_Palette6(PointerDevice::event_t event)
 {
 	if(event.event == PointerDevice::EVENT_TOUCH_DOWN)
 	{
+		// Acquire LCD mutex before redrawing the previously active and newly selected palette buttons
+		lcd.lock();
 		// Restore unselected border on previously active palette button
 		drawPalette(gLastSelectedPalette, gBasicBorderColor, gPalette[gLastSelectedPalette]);
 		// Set active palette index to 6 (Magenta) and draw highlighted border
 		gLastSelectedPalette = 6;
 		drawPalette(gLastSelectedPalette, gSelectedBorderColor, gPalette[gLastSelectedPalette]);
+		// Release LCD mutex after palette highlight update completes
+		lcd.unlock();
 	}
 }
 
 /**
- * @details Selects palette color 7 (Cyan) and updates the palette button border highlights.
- * @see drawPalette, gLastSelectedPalette, gPalette
+ * @details Acquires `lcd.lock()`, restores the unselected border on the previously active swatch,
+ *          selects palette color 7 (Cyan), highlights its border, and releases `lcd.unlock()`.
+ * @see drawPalette, gLastSelectedPalette, gPalette, lcd
  * @todo none
  * @bug none
  */
@@ -344,17 +387,22 @@ void callback_Palette7(PointerDevice::event_t event)
 {
 	if(event.event == PointerDevice::EVENT_TOUCH_DOWN)
 	{
+		// Acquire LCD mutex before redrawing the previously active and newly selected palette buttons
+		lcd.lock();
 		// Restore unselected border on previously active palette button
 		drawPalette(gLastSelectedPalette, gBasicBorderColor, gPalette[gLastSelectedPalette]);
 		// Set active palette index to 7 (Cyan) and draw highlighted border
 		gLastSelectedPalette = 7;
 		drawPalette(gLastSelectedPalette, gSelectedBorderColor, gPalette[gLastSelectedPalette]);
+		// Release LCD mutex after palette highlight update completes
+		lcd.unlock();
 	}
 }
 
 /**
- * @details Selects palette color 8 (Orange) and updates the palette button border highlights.
- * @see drawPalette, gLastSelectedPalette, gPalette
+ * @details Acquires `lcd.lock()`, restores the unselected border on the previously active swatch,
+ *          selects palette color 8 (Orange), highlights its border, and releases `lcd.unlock()`.
+ * @see drawPalette, gLastSelectedPalette, gPalette, lcd
  * @todo none
  * @bug none
  */
@@ -362,17 +410,22 @@ void callback_Palette8(PointerDevice::event_t event)
 {
 	if(event.event == PointerDevice::EVENT_TOUCH_DOWN)
 	{
+		// Acquire LCD mutex before redrawing the previously active and newly selected palette buttons
+		lcd.lock();
 		// Restore unselected border on previously active palette button
 		drawPalette(gLastSelectedPalette, gBasicBorderColor, gPalette[gLastSelectedPalette]);
 		// Set active palette index to 8 (Orange) and draw highlighted border
 		gLastSelectedPalette = 8;
 		drawPalette(gLastSelectedPalette, gSelectedBorderColor, gPalette[gLastSelectedPalette]);
+		// Release LCD mutex after palette highlight update completes
+		lcd.unlock();
 	}
 }
 
 /**
- * @details Selects palette color 9 (Purple) and updates the palette button border highlights.
- * @see drawPalette, gLastSelectedPalette, gPalette
+ * @details Acquires `lcd.lock()`, restores the unselected border on the previously active swatch,
+ *          selects palette color 9 (Purple), highlights its border, and releases `lcd.unlock()`.
+ * @see drawPalette, gLastSelectedPalette, gPalette, lcd
  * @todo none
  * @bug none
  */
@@ -380,17 +433,22 @@ void callback_Palette9(PointerDevice::event_t event)
 {
 	if(event.event == PointerDevice::EVENT_TOUCH_DOWN)
 	{
+		// Acquire LCD mutex before redrawing the previously active and newly selected palette buttons
+		lcd.lock();
 		// Restore unselected border on previously active palette button
 		drawPalette(gLastSelectedPalette, gBasicBorderColor, gPalette[gLastSelectedPalette]);
 		// Set active palette index to 9 (Purple) and draw highlighted border
 		gLastSelectedPalette = 9;
 		drawPalette(gLastSelectedPalette, gSelectedBorderColor, gPalette[gLastSelectedPalette]);
+		// Release LCD mutex after palette highlight update completes
+		lcd.unlock();
 	}
 }
 
 /**
- * @details Selects palette color 10 (Pink) and updates the palette button border highlights.
- * @see drawPalette, gLastSelectedPalette, gPalette
+ * @details Acquires `lcd.lock()`, restores the unselected border on the previously active swatch,
+ *          selects palette color 10 (Pink), highlights its border, and releases `lcd.unlock()`.
+ * @see drawPalette, gLastSelectedPalette, gPalette, lcd
  * @todo none
  * @bug none
  */
@@ -398,17 +456,22 @@ void callback_Palette10(PointerDevice::event_t event)
 {
 	if(event.event == PointerDevice::EVENT_TOUCH_DOWN)
 	{
+		// Acquire LCD mutex before redrawing the previously active and newly selected palette buttons
+		lcd.lock();
 		// Restore unselected border on previously active palette button
 		drawPalette(gLastSelectedPalette, gBasicBorderColor, gPalette[gLastSelectedPalette]);
 		// Set active palette index to 10 (Pink) and draw highlighted border
 		gLastSelectedPalette = 10;
 		drawPalette(gLastSelectedPalette, gSelectedBorderColor, gPalette[gLastSelectedPalette]);
+		// Release LCD mutex after palette highlight update completes
+		lcd.unlock();
 	}
 }
 
 /**
- * @details Selects palette color 11 (Gold) and updates the palette button border highlights.
- * @see drawPalette, gLastSelectedPalette, gPalette
+ * @details Acquires `lcd.lock()`, restores the unselected border on the previously active swatch,
+ *          selects palette color 11 (Gold), highlights its border, and releases `lcd.unlock()`.
+ * @see drawPalette, gLastSelectedPalette, gPalette, lcd
  * @todo none
  * @bug none
  */
@@ -416,17 +479,22 @@ void callback_Palette11(PointerDevice::event_t event)
 {
 	if(event.event == PointerDevice::EVENT_TOUCH_DOWN)
 	{
+		// Acquire LCD mutex before redrawing the previously active and newly selected palette buttons
+		lcd.lock();
 		// Restore unselected border on previously active palette button
 		drawPalette(gLastSelectedPalette, gBasicBorderColor, gPalette[gLastSelectedPalette]);
 		// Set active palette index to 11 (Gold) and draw highlighted border
 		gLastSelectedPalette = 11;
 		drawPalette(gLastSelectedPalette, gSelectedBorderColor, gPalette[gLastSelectedPalette]);
+		// Release LCD mutex after palette highlight update completes
+		lcd.unlock();
 	}
 }
 
 /**
- * @details Selects palette color 12 (Silver) and updates the palette button border highlights.
- * @see drawPalette, gLastSelectedPalette, gPalette
+ * @details Acquires `lcd.lock()`, restores the unselected border on the previously active swatch,
+ *          selects palette color 12 (Silver), highlights its border, and releases `lcd.unlock()`.
+ * @see drawPalette, gLastSelectedPalette, gPalette, lcd
  * @todo none
  * @bug none
  */
@@ -434,17 +502,22 @@ void callback_Palette12(PointerDevice::event_t event)
 {
 	if(event.event == PointerDevice::EVENT_TOUCH_DOWN)
 	{
+		// Acquire LCD mutex before redrawing the previously active and newly selected palette buttons
+		lcd.lock();
 		// Restore unselected border on previously active palette button
 		drawPalette(gLastSelectedPalette, gBasicBorderColor, gPalette[gLastSelectedPalette]);
 		// Set active palette index to 12 (Silver) and draw highlighted border
 		gLastSelectedPalette = 12;
 		drawPalette(gLastSelectedPalette, gSelectedBorderColor, gPalette[gLastSelectedPalette]);
+		// Release LCD mutex after palette highlight update completes
+		lcd.unlock();
 	}
 }
 
 /**
- * @details Selects palette color 13 (Navy) and updates the palette button border highlights.
- * @see drawPalette, gLastSelectedPalette, gPalette
+ * @details Acquires `lcd.lock()`, restores the unselected border on the previously active swatch,
+ *          selects palette color 13 (Navy), highlights its border, and releases `lcd.unlock()`.
+ * @see drawPalette, gLastSelectedPalette, gPalette, lcd
  * @todo none
  * @bug none
  */
@@ -452,17 +525,22 @@ void callback_Palette13(PointerDevice::event_t event)
 {
 	if(event.event == PointerDevice::EVENT_TOUCH_DOWN)
 	{
+		// Acquire LCD mutex before redrawing the previously active and newly selected palette buttons
+		lcd.lock();
 		// Restore unselected border on previously active palette button
 		drawPalette(gLastSelectedPalette, gBasicBorderColor, gPalette[gLastSelectedPalette]);
 		// Set active palette index to 13 (Navy) and draw highlighted border
 		gLastSelectedPalette = 13;
 		drawPalette(gLastSelectedPalette, gSelectedBorderColor, gPalette[gLastSelectedPalette]);
+		// Release LCD mutex after palette highlight update completes
+		lcd.unlock();
 	}
 }
 
 /**
- * @details Selects palette color 14 if defined and updates the palette button border highlights.
- * @see drawPalette, gLastSelectedPalette, gPalette
+ * @details Acquires `lcd.lock()`, restores the unselected border on the previously active swatch,
+ *          selects palette color 14 if defined, highlights its border, and releases `lcd.unlock()`.
+ * @see drawPalette, gLastSelectedPalette, gPalette, lcd
  * @todo none
  * @bug none
  */
@@ -470,11 +548,15 @@ void callback_Palette14(PointerDevice::event_t event)
 {
 	if(event.event == PointerDevice::EVENT_TOUCH_DOWN)
 	{
+		// Acquire LCD mutex before redrawing the previously active and newly selected palette buttons
+		lcd.lock();
 		// Restore unselected border on previously active palette button
 		drawPalette(gLastSelectedPalette, gBasicBorderColor, gPalette[gLastSelectedPalette]);
 		// Set active palette index to 14
 		gLastSelectedPalette = 14;
 		drawPalette(gLastSelectedPalette, gSelectedBorderColor, gPalette[gLastSelectedPalette]);
+		// Release LCD mutex after palette highlight update completes
+		lcd.unlock();
 	}
 }
 
@@ -536,13 +618,16 @@ void initializePalette()
 }
 
 /**
- * @details Draws a top-row palette swatch button with outer border color `bdColor` and inner fill `color`.
+ * @details Resizes the scratchpad `brush` to 30x20 pixels and draws a top-row palette swatch button
+ *          with outer border color `bdColor` and inner fill `color`.
  * @see brush, lcd, drawPalette
  * @todo none
  * @bug none
  */
 void drawPaletteTop(Area area, Color bdColor, Color color)
 {
+	// Ensure scratchpad brush dimensions match the 30x20 palette cell before rendering
+	brush.setSize({30, 20});
 	// Fill background with border color and draw inset 26x14 swatch rectangle at offset (2, 4)
 	brush.setBackgroundColor(bdColor);
 	brush.setBrushColor(color);
@@ -552,13 +637,16 @@ void drawPaletteTop(Area area, Color bdColor, Color color)
 }
 
 /**
- * @details Draws a bottom-row palette swatch button with outer border color `bdColor` and inner fill `color`.
+ * @details Resizes the scratchpad `brush` to 30x20 pixels and draws a bottom-row palette swatch button
+ *          with outer border color `bdColor` and inner fill `color`.
  * @see brush, lcd, drawPalette
  * @todo none
  * @bug none
  */
 void drawPaletteBot(Area area, Color bdColor, Color color)
 {
+	// Ensure scratchpad brush dimensions match the 30x20 palette cell before rendering
+	brush.setSize({30, 20});
 	// Fill background with border color and draw inset 26x14 swatch rectangle at offset (2, 2)
 	brush.setBackgroundColor(bdColor);
 	brush.setBrushColor(color);
