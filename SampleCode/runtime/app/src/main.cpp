@@ -40,6 +40,8 @@ int main(void)
 	// --------------------------------------------------
 	initializeBoard();
 
+	thread::delay(1000);
+
 	// Runtime measurement display loop
 	while(1)
 	{
